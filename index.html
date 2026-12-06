@@ -1,0 +1,287 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hlukový detektiv</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: jedna úzká mobilní kolona, nahoře záhlaví s vlnou, pod ním tři záložky (Mise, Stupnice, Kvíz). */
+:root{
+  --bg:#f2f5f6; --card:#ffffff; --ink:#13242c; --muted:#5a6d75; --line:#d5dee2;
+  --accent:#0d7482; --accent-ink:#ffffff; --accent-soft:#dff0f2;
+  --ok:#2c8a57; --warn:#d99a00; --bad:#c43d3a; --track:#e4ebee;
+  --f-head:"Space Grotesk","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a20; --card:#162830; --ink:#e6eff2; --muted:#9bb0b8; --line:#26404a;
+  --accent:#4cc3d1; --accent-ink:#06222a; --accent-soft:#17414a;
+  --ok:#4cc27f; --warn:#f0b72a; --bad:#ec6b67; --track:#20363f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a20; --card:#162830; --ink:#e6eff2; --muted:#9bb0b8; --line:#26404a;
+  --accent:#4cc3d1; --accent-ink:#06222a; --accent-soft:#17414a;
+  --ok:#4cc27f; --warn:#f0b72a; --bad:#ec6b67; --track:#20363f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f-body);
+  padding-block:0 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;text-wrap:balance;margin:0}
+header{padding:20px 0 12px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:32px;font-weight:700;margin:4px 0 6px}
+.lead{color:var(--muted);margin:0;max-width:52ch}
+.wave{display:block;width:100%;height:36px;margin-top:10px;color:var(--accent)}
+nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1;font:600 15px var(--f-body);padding:10px 8px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{padding-top:18px}
+.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+input[type=text],input[type=number]{width:100%;font:500 17px var(--f-body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+.big{font:700 40px var(--f-head);font-variant-numeric:tabular-nums}
+.unit{font:500 16px var(--f-body);color:var(--muted)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
+.z-ok{--zc:var(--ok)}.z-hi{--zc:var(--warn)}.z-warn{--zc:#e0742a}.z-bad{--zc:var(--bad)}
+.zone{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:8px;background:var(--zc);color:#fff}
+.btn{font:600 16px var(--f-body);padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr 58px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.row .rv{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;height:18px;background:var(--track);border-radius:6px}
+.bar{height:100%;border-radius:6px;background:var(--zc)}
+.tipmark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.lim{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.verdict{font-size:15px;margin:0 0 12px}
+.examples{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.examples li{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:8px;font-size:14px}
+.examples li.near{background:var(--accent-soft);font-weight:600}
+.examples b{font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;font:500 16px var(--f-body);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{padding:12px 14px;border-radius:10px;background:var(--accent-soft);margin-bottom:12px}
+.fb strong{display:block;margin-bottom:2px}
+.prog{height:6px;background:var(--track);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+details{margin-top:8px;color:var(--muted);font-size:14px}
+@media (max-width:380px){.row{grid-template-columns:78px 1fr 52px}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Fyzika · Zvukové děje · 9. ročník</div>
+  <h1>Hlukový detektiv</h1>
+  <p class="lead">Obejdi školu v týmu, odhadni hladinu hluku, změř ji a zjisti, kde je ho moc.</p>
+  <svg class="wave" viewBox="0 0 320 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 H30 q6 -16 12 0 t12 0 t12 0 H90 q8 -26 16 0 t16 0 t16 0 H190 q5 -12 10 0 t10 0 t10 0 H250 q10 -30 20 0 t20 0 H320" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+</header>
+
+<nav role="tablist" aria-label="Části aplikace">
+  <button role="tab" id="t-mise" data-tab="mise" aria-selected="true">Mise</button>
+  <button role="tab" id="t-stupnice" data-tab="stupnice" aria-selected="false">Stupnice dB</button>
+  <button role="tab" id="t-kviz" data-tab="kviz" aria-selected="false">Kvíz</button>
+</nav>
+
+<section id="p-mise" class="panel" role="tabpanel" aria-labelledby="t-mise">
+  <div class="card">
+    <label for="team">Název týmu</label>
+    <input type="text" id="team" maxlength="24" placeholder="např. Tiché vlny" autocomplete="off">
+    <p class="hint" style="margin-top:8px">U každého stanoviště nejdřív posuň jezdec a odhadni hladinu. Potom ji změř aplikací v telefonu (např. Phyphox nebo Decibel X) a zapiš číslo.</p>
+  </div>
+  <div id="stations"></div>
+  <div class="card">
+    <h3>Výsledky týmu</h3>
+    <p class="hint">Sloupec je změřená hodnota, černá značka je váš odhad, červená čárka je 85 dB.</p>
+    <div id="chart"></div>
+    <div class="legend"><span>■ změřeno</span><span>▮ odhad</span><span style="color:var(--bad)">┆ 85 dB</span></div>
+    <p id="summary" class="verdict" style="margin-top:14px"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="copy">Kopírovat souhrn</button>
+      <button class="btn ghost" id="reset">Smazat data</button>
+    </div>
+    <p id="copied" class="hint" style="margin-top:8px" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="p-stupnice" class="panel" role="tabpanel" aria-labelledby="t-stupnice" hidden>
+  <div class="card">
+    <h3>Co znamená daná hladina?</h3>
+    <p class="hint">Posuň jezdec. Uvidíš příklad ze života a jak dlouho takový hluk vydržíš bez rizika pro sluch.</p>
+    <div><span class="big" id="dbv">70</span> <span class="unit">dB</span> &nbsp; <span class="zone" id="zone"></span></div>
+    <input type="range" id="dbs" min="20" max="130" value="70" step="1" aria-label="Hladina hluku v decibelech">
+    <p class="verdict" id="safe" style="margin-top:10px"></p>
+    <ul class="examples" id="examples"></ul>
+    <details><summary>Jak se to počítá</summary>
+      <p>Doporučený limit je 85 dB při osmihodinové expozici. Za každé zvýšení o 3 dB se přípustná doba zkrátí na polovinu. Hodnoty příkladů jsou orientační. Zdroj: NIOSH / CDC.</p></details>
+  </div>
+</section>
+
+<section id="p-kviz" class="panel" role="tabpanel" aria-labelledby="t-kviz" hidden>
+  <div class="card" id="quiz"></div>
+</section>
+</div>
+
+<script>
+(function(){
+var STATIONS=[
+ {n:"Třída při tiché práci",s:"Třída",h:"Změř 30 sekund, když se všichni soustředí."},
+ {n:"Chodba o přestávce",s:"Chodba",h:"Stůj uprostřed chodby a měř 30 sekund."},
+ {n:"Školní jídelna",s:"Jídelna",h:"Měř v době obědů, mobil drž ve výšce uší."},
+ {n:"Tělocvična",s:"Tělocvična",h:"Měř při hře nebo při volném pohybu žáků."},
+ {n:"Venku u silnice",s:"Venku",h:"Měř 30 sekund, mobil míří ke komunikaci."}
+];
+var EX=[[20,"Šustění listí"],[30,"Šepot"],[40,"Tichá knihovna"],[60,"Běžný rozhovor"],[70,"Vysavač"],[85,"Rušná ulice, hustý provoz"],[95,"Motocykl"],[105,"Hlasitá hudba ve sluchátkách"],[110,"Rockový koncert"],[120,"Siréna sanitky zblízka"]];
+var KEY="hlukovy-detektiv-v1";
+var S={team:"",tip:[],val:[],best:null};
+STATIONS.forEach(function(){S.tip.push(60);S.val.push(null)});
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.tip&&o.tip.length===STATIONS.length)S=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function zone(db){return db<60?["z-ok","Klid"]:db<85?["z-hi","Hlasité"]:db<100?["z-warn","Škodlivé při delším působení"]:["z-bad","Nebezpečné i po minutách"]}
+function fmtTime(db){
+  if(db<=85)return "Bez časového omezení (limit je 8 h denně a více).";
+  var min=480/Math.pow(2,(db-85)/3), t;
+  if(min>=60)t=(Math.round(min/6)/10).toString().replace(".",",")+" h";
+  else if(min>=1)t=Math.round(min)+" min";
+  else t=Math.max(1,Math.round(min*60))+" s";
+  return "Bezpečná doba za den: asi "+t+".";
+}
+
+/* záložky */
+var tabs=["mise","stupnice","kviz"];
+function show(t){
+  if(tabs.indexOf(t)<0)t="mise";
+  tabs.forEach(function(k){
+    $("p-"+k).hidden=(k!==t);
+    $("t-"+k).setAttribute("aria-selected",k===t?"true":"false");
+  });
+}
+document.querySelectorAll("nav button").forEach(function(b){
+  b.addEventListener("click",function(){var t=b.dataset.tab;show(t);try{history.replaceState(null,"","#"+t)}catch(e){location.hash=t}window.scrollTo(0,0)});
+});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+
+/* mise */
+function renderStations(){
+  var h="";
+  STATIONS.forEach(function(s,i){
+    var v=S.val[i], diff="";
+    if(v!==null){var d=Math.round(v-S.tip[i]);diff='<span class="chip">'+(d===0?"Trefa do decibelu":"Odhad se lišil o "+Math.abs(d)+" dB")+'</span>'}
+    h+='<div class="card"><h3>'+(i+1)+'. '+esc(s.n)+'</h3><p class="hint">'+esc(s.h)+'</p>'+
+    '<div class="two"><div><label for="tip'+i+'">Tvůj odhad: <b id="tv'+i+'">'+S.tip[i]+'</b> dB</label>'+
+    '<input type="range" id="tip'+i+'" min="20" max="120" value="'+S.tip[i]+'" data-i="'+i+'"></div>'+
+    '<div><label for="val'+i+'">Změřeno (dB)</label><input type="number" inputmode="decimal" id="val'+i+'" min="0" max="160" value="'+(v===null?"":v)+'" data-i="'+i+'" placeholder="např. 58"></div></div>'+
+    '<div id="diff'+i+'" style="margin-top:10px">'+diff+'</div></div>';
+  });
+  $("stations").innerHTML=h;
+  document.querySelectorAll("input[id^=tip]").forEach(function(el){el.addEventListener("input",function(){
+    var i=+el.dataset.i;S.tip[i]=+el.value;$("tv"+i).textContent=el.value;save();renderResults();updDiff(i)})});
+  document.querySelectorAll("input[id^=val]").forEach(function(el){el.addEventListener("input",function(){
+    var i=+el.dataset.i;var x=parseFloat(String(el.value).replace(",","."));
+    S.val[i]=(isNaN(x)||x<0||x>160)?null:x;save();renderResults();updDiff(i)})});
+}
+function updDiff(i){
+  var v=S.val[i],el=$("diff"+i);
+  if(v===null){el.innerHTML="";return}
+  var d=Math.round(v-S.tip[i]);
+  el.innerHTML='<span class="chip">'+(d===0?"Trefa do decibelu":"Odhad se lišil o "+Math.abs(d)+" dB")+'</span>';
+}
+function renderResults(){
+  var h="",done=0,loud=null,quiet=null,sumDiff=0;
+  STATIONS.forEach(function(s,i){
+    var v=S.val[i],z=v===null?["",""]:zone(v);
+    var w=v===null?0:Math.min(100,v/120*100);
+    h+='<div class="row '+z[0]+'"><div>'+esc(s.s)+'</div>'+
+    '<div class="track"><div class="bar" style="width:'+w+'%"></div><div class="tipmark" style="left:calc('+(S.tip[i]/120*100)+'% - 1px)"></div><div class="lim" style="left:'+(85/120*100)+'%"></div></div>'+
+    '<div class="rv">'+(v===null?"–":Math.round(v)+" dB")+'</div></div>';
+    if(v!==null){done++;sumDiff+=Math.abs(v-S.tip[i]);
+      if(loud===null||v>S.val[loud])loud=i;if(quiet===null||v<S.val[quiet])quiet=i}
+  });
+  $("chart").innerHTML=h;
+  var t="Změřeno "+done+" z "+STATIONS.length+" stanovišť.";
+  if(done>0){t+=" Nejhlučnější: "+STATIONS[loud].n+" ("+Math.round(S.val[loud])+" dB). Nejtišší: "+STATIONS[quiet].n+" ("+Math.round(S.val[quiet])+" dB). Průměrná chyba odhadu: "+Math.round(sumDiff/done)+" dB."}
+  $("summary").textContent=t;
+}
+function summaryText(){
+  var l=["Hlukový detektiv, tým: "+(S.team||"bez názvu")];
+  STATIONS.forEach(function(s,i){l.push(s.n+": "+(S.val[i]===null?"nezměřeno":Math.round(S.val[i])+" dB (odhad "+S.tip[i]+" dB)"))});
+  return l.join("\n");
+}
+$("team").value=S.team||"";
+$("team").addEventListener("input",function(){S.team=$("team").value;save()});
+$("copy").addEventListener("click",function(){
+  var txt=summaryText(),m=$("copied");
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);m.textContent=ok?"Souhrn je zkopírovaný.":"Kopírování se nepovedlo, opiš hodnoty ručně."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){m.textContent="Souhrn je zkopírovaný."},fallback)}else fallback();
+});
+var armed=false;
+$("reset").addEventListener("click",function(){
+  var b=$("reset");
+  if(!armed){armed=true;b.textContent="Opravdu smazat? Klepni znovu";setTimeout(function(){armed=false;b.textContent="Smazat data"},3500);return}
+  armed=false;b.textContent="Smazat data";
+  S.team="";S.best=S.best;S.tip=STATIONS.map(function(){return 60});S.val=STATIONS.map(function(){return null});save();
+  $("team").value="";renderStations();renderResults();$("copied").textContent="Data týmu jsou smazaná.";
+});
+
+/* stupnice */
+function renderScale(){
+  var db=+$("dbs").value,z=zone(db);
+  $("dbv").textContent=db;
+  var zn=$("zone");zn.textContent=z[1];zn.className="zone "+z[0];
+  $("safe").textContent=fmtTime(db);
+  var near=0,best=1e9;EX.forEach(function(e,i){var d=Math.abs(e[0]-db);if(d<best){best=d;near=i}});
+  $("examples").innerHTML=EX.map(function(e,i){return '<li'+(i===near?' class="near"':'')+'><span>'+esc(e[1])+'</span><b>'+e[0]+' dB</b></li>'}).join("");
+}
+$("dbs").addEventListener("input",renderScale);
+
+/* kvíz */
+var Q=[
+ {q:"Kde se zvuk nemůže šířit?",o:["Ve vzduchu","Ve vodě","V oceli","Ve vakuu"],a:3,e:"Zvuk je kmitání částic látky, proto potřebuje látkové prostředí. Ve vakuu žádné částice nejsou."},
+ {q:"Mezi bleskem a hřměním uběhlo 6 sekund. Jak daleko udeřil blesk? (Zvuk má ve vzduchu asi 340 m/s.)",o:["Asi 600 m","Asi 2 km","Asi 6 km","Asi 20 km"],a:1,e:"340 m/s × 6 s je zhruba 2 000 m. Světlo dorazí prakticky okamžitě, zvuk až později."},
+ {q:"V kterém prostředí se zvuk šíří nejrychleji?",o:["Ve vzduchu","Ve vodě","V oceli","V pěnové gumě"],a:2,e:"V pevných látkách je zvuk nejrychlejší, v oceli asi 5 000 m/s. Ve vodě asi 1 500 m/s a ve vzduchu asi 340 m/s."},
+ {q:"V jaké jednotce se udává hladina hluku?",o:["Hertz (Hz)","Decibel (dB)","Metr za sekundu (m/s)","Newton (N)"],a:1,e:"Hladina hluku se měří v decibelech. Hertz je jednotka kmitočtu, tedy výšky tónu."},
+ {q:"Hladina hluku vzroste o 3 dB. Co se stane s bezpečnou dobou pobytu v hluku?",o:["Zůstane stejná","Zkrátí se na polovinu","Zdvojnásobí se","Zkrátí se o 3 minuty"],a:1,e:"Za každé zvýšení o 3 dB se přípustná doba zkrátí na polovinu. 85 dB je 8 hodin, 88 dB jen 4 hodiny."},
+ {q:"Jaká hladina hluku je doporučený limit při osmihodinové expozici?",o:["55 dB","70 dB","85 dB","110 dB"],a:2,e:"Doporučený limit je 85 dB při osmi hodinách denně. Víc dB znamená kratší bezpečný čas."},
+ {q:"Co hluk ve třídě nesníží?",o:["Koberec a závěsy","Těsná okna","Tišší zdroj hluku","Všichni mluví hlasitěji, aby se slyšeli"],a:3,e:"Když všichni zvyšují hlas, hluk roste. Pomáhají pohltivé materiály, izolace a tišší zdroje."},
+ {q:"Jak poznáš, že je hluk kolem tebe pravděpodobně nebezpečný?",o:["Musíš zvyšovat hlas, aby tě slyšel člověk na vzdálenost paže","Je venku tma","Hluk trvá méně než minutu","Hraje u toho hudba, která se ti líbí"],a:0,e:"Pokud musíš křičet na kamaráda na délku paže, hluk je pravděpodobně nebezpečný pro sluch. Tak to uvádí americký úřad CDC/NIOSH."}
+];
+var qi=0,score=0,order=[];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function startQuiz(){qi=0;score=0;renderQ()}
+function renderQ(){
+  var el=$("quiz");
+  if(qi>=Q.length){
+    if(S.best===null||score>S.best){S.best=score;save()}
+    var msg=score===Q.length?"Detektiv na jedničku!":score>=6?"Skvělá práce.":score>=4?"Slušné, projdi si chyby ještě jednou.":"Zkus mise a stupnici a pak kvíz zopakuj.";
+    el.innerHTML='<h3>Hotovo</h3><p class="big">'+score+' / '+Q.length+'</p><p class="verdict">'+msg+' Nejlepší výsledek: '+S.best+' / '+Q.length+'.</p><button class="btn" id="again">Zkusit znovu</button>';
+    $("again").addEventListener("click",startQuiz);return;
+  }
+  var q=Q[qi];order=shuf(q.o.map(function(_,i){return i}));
+  el.innerHTML='<div class="prog"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="eyebrow">Otázka '+(qi+1)+' z '+Q.length+'</div><h3 style="margin:6px 0 4px">'+esc(q.q)+'</h3>'+
+   '<div class="opts" id="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(q.o[i])+'</button>'}).join("")+'</div><div id="fb" aria-live="polite"></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){answer(+b.dataset.i)})});
+}
+function answer(i){
+  var q=Q[qi],ok=(i===q.a);if(ok)score++;
+  document.querySelectorAll(".opt").forEach(function(b){
+    var k=+b.dataset.i;b.disabled=true;
+    if(k===q.a)b.classList.add("right");else if(k===i)b.classList.add("wrong");
+  });
+  $("fb").innerHTML='<div class="fb"><strong>'+(ok?"Správně!":"Zatím ne.")+'</strong>'+esc(q.e)+'</div><button class="btn" id="next">'+(qi===Q.length-1?"Zobrazit výsledek":"Další otázka")+'</button>';
+  $("next").addEventListener("click",function(){qi++;renderQ();window.scrollTo(0,0)});
+  $("next").focus();
+}
+
+renderStations();renderResults();renderScale();startQuiz();show(location.hash.slice(1));
+})();
+</script>
+
+</body></html>
